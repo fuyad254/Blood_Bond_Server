@@ -10,5 +10,11 @@ router.post('/request', donationController.createDonationRequest)
 router.get('/user/:id', donationController.getUserCreatedRequest)
 //update a donation status
 router.patch('/update/status/:id', donationController.updateDonationStatus)
+//edit a donation request
+router.patch('/update/:id', donationController.editDonationRequest)
+//delete a donation request
+router.delete('/delete/:id', donationController.deleteDonationResuest)
+
+
 
 export const donationRouter= router;

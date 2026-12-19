@@ -23,4 +23,19 @@ const updateDonationStatus= async(req:Request, res:Response)=>{
     res.send(result)
 }
 
-export default {createDonationRequest, getUserCreatedRequest, updateDonationStatus}
+//edit a donation request
+const editDonationRequest= async (req:Request, res:Response)=>{
+    const {id}= req.params as { id: string };
+    const updateData= req.body
+    const result = await donationService.updateDonationRequestData(id, updateData)
+    res.send(result)
+}
+
+//delete a donation request
+const deleteDonationResuest = async (req:Request, res:Response)=>{
+    const {id}= req.params as { id: string };
+    const result= await donationService.deleteDonationRequestData(id)
+    res.send(result)
+}
+
+export default {createDonationRequest, getUserCreatedRequest, updateDonationStatus, editDonationRequest, deleteDonationResuest}

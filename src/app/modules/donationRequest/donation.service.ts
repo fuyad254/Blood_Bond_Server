@@ -18,7 +18,6 @@ const getRequestForUser=async(email: string)=>{
 }
 
 
-
 //update a donation status
 const updateDonationStatusData= async(id:string, data:{status: IDonationStatus})=>{
     const donationCollection= await getDonationCollection()
@@ -28,4 +27,21 @@ const updateDonationStatusData= async(id:string, data:{status: IDonationStatus})
     return result
 }
 
-export default {postDonationRequest, getRequestForUser, updateDonationStatusData}
+//edit a donation request
+const updateDonationRequestData= async(id:string, data:IDonation)=>{
+    const donationCollection= await getDonationCollection()
+    const filter= {_id: new ObjectId(id)}
+    const update= {$set: data}
+    const result= await donationCollection.updateOne(filter, update)
+    return result
+}
+
+//delete a donation request
+const deleteDonationRequestData= async(id:string)=>{
+    const donationCollection= await getDonationCollection()
+    const query= {_id: new ObjectId(id)}
+    const result= await donationCollection.deleteOne(query)
+    return result
+}
+
+export default {postDonationRequest, getRequestForUser, updateDonationStatusData, updateDonationRequestData, deleteDonationRequestData}
