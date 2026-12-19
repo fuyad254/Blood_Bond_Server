@@ -12,7 +12,21 @@ const postDonationRequest= async(data:IDonation)=>{
 const getRequestForUser=async(email: string)=>{
     const donationCollection= await getDonationCollection()
     const query= {donorEmail: email}
-    console.log(query);
+    const result= await donationCollection.find(query).toArray()
+    return result
+}
+
+//get all created donation request
+const getAllRequest=async()=>{
+    const donationCollection= await getDonationCollection()
+    const result= await donationCollection.find().toArray()
+    return result
+}
+
+//get pending created donation request
+const getPendingRequest=async()=>{
+    const donationCollection= await getDonationCollection()
+    const query= {status: "pending"}
     const result= await donationCollection.find(query).toArray()
     return result
 }
@@ -44,4 +58,4 @@ const deleteDonationRequestData= async(id:string)=>{
     return result
 }
 
-export default {postDonationRequest, getRequestForUser, updateDonationStatusData, updateDonationRequestData, deleteDonationRequestData}
+export default {postDonationRequest, getRequestForUser, updateDonationStatusData, updateDonationRequestData, deleteDonationRequestData, getAllRequest,getPendingRequest}

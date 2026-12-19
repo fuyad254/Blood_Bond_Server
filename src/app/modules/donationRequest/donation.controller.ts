@@ -15,6 +15,18 @@ const getUserCreatedRequest= async(req:Request, res:Response)=>{
     res.send(result);
 }
 
+//get all donation request
+const getAllCreatedRequest= async(req:Request, res:Response)=>{
+    const result= await donationService.getAllRequest()
+    res.send(result);
+}
+
+//get all donation request
+const getPendingCreatedRequest= async(req:Request, res:Response)=>{
+    const result= await donationService.getPendingRequest()
+    res.send(result);
+}
+
 //update a donation status
 const updateDonationStatus= async(req:Request, res:Response)=>{
     const {id}= req.params as { id: string };
@@ -38,4 +50,4 @@ const deleteDonationResuest = async (req:Request, res:Response)=>{
     res.send(result)
 }
 
-export default {createDonationRequest, getUserCreatedRequest, updateDonationStatus, editDonationRequest, deleteDonationResuest}
+export default {createDonationRequest, getUserCreatedRequest, updateDonationStatus, editDonationRequest, deleteDonationResuest,getAllCreatedRequest,getPendingCreatedRequest}
