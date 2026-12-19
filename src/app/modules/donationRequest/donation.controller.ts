@@ -1,10 +1,26 @@
 import { Request, Response } from "express";
 import donationService from "./donation.service.js";
 
+//create a donotion request
 const createDonationRequest= async(req:Request, res:Response)=>{
     const donationData= await req.body;
     const result = await donationService.postDonationRequest(donationData)
     res.send(result)
 }
 
-export default {createDonationRequest}
+//get won created donation request
+const getUserCreatedRequest= async(req:Request, res:Response)=>{
+    const {id}= req.params as { id: string };
+    const result= await donationService.getRequestForUser(id)
+    res.send(result);
+}
+
+//update a donation status
+const updateDonationStatus= async(req:Request, res:Response)=>{
+    const {id}= req.params as { id: string };
+    const updateData= req.body
+    const result= await donationService.updateDonationStatusData(id,updateData)
+    res.send(result)
+}
+
+export default {createDonationRequest, getUserCreatedRequest, updateDonationStatus}

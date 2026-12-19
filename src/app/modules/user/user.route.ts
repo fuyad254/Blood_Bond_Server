@@ -5,6 +5,6 @@ const router= Router();
 
 router.get('/', userController.getResult )
 
-router.patch('/role/:id', userController.updateUserRoleOrStatus )
+router.patch('/role/status/:id', userController.updateUserRoleOrStatus )
 
 export const userRouter =router

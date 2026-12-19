@@ -1,9 +1,31 @@
-import { getDonationCollection, IDonation } from "./donation.model.js";
+import { ObjectId } from "mongodb";
+import { getDonationCollection, IDonation, IDonationStatus } from "./donation.model.js";
 
+//create a donotion request
 const postDonationRequest= async(data:IDonation)=>{
     const donationCollection= await getDonationCollection()
     const result= await donationCollection.insertOne(data)
     return result
 }
 
-export default {postDonationRequest}
+//get won created donation request
+const getRequestForUser=async(email: string)=>{
+    const donationCollection= await getDonationCollection()
+    const query= {donorEmail: email}
+    console.log(query);
+    const result= await donationCollection.find(query).toArray()
+    return result
+}
+
+
+
+//update a donation status
+const updateDonationStatusData= async(id:string, data:{status: IDonationStatus})=>{
+    const donationCollection= await getDonationCollection()
+    const filter= {_id: new ObjectId(id)}
+    const update= {$set: data}
+    const result= await donationCollection.updateOne(filter, update)
+    return result
+}
+
+export default {postDonationRequest, getRequestForUser, updateDonationStatusData}

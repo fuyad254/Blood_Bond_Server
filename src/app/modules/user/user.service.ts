@@ -8,10 +8,10 @@ const userData= async()=>{
 }
 
 interface  IuserUpdate{
-    role: "admin"| "Volunteer "
+    role: "admin"| "volunteer| donot "
 }
 interface IUserStatus {
-    isBlocked: true | false
+    status: "active" | "blocked";
 }
 
 const updateUser= async(id:string, query : IuserUpdate | IUserStatus)=>{
