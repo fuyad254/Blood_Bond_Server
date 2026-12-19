@@ -1,11 +1,18 @@
 import { Request, Response } from "express";
 import userService from "./user.service.js";
 
-const getResult= (req :Request,res:Response)=>{
+const getResult= async(req :Request,res:Response)=>{
 
-    const data = userService.userData(req.body)
-    res.send("done")
-console.log(data);
+    const data = await userService.userData()
+    res.send(data)
+
 }
 
-export default {getResult}
+const updateUserRoleOrStatus= async(req :Request,res:Response)=>{
+    const {id}= req.params as { id: string };
+    const query= req.body
+    const data = await userService.updateUser(id , query)
+    res.send(data)
+}
+
+export default {getResult, updateUserRoleOrStatus}

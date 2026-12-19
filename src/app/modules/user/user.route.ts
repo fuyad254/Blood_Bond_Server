@@ -3,6 +3,8 @@ import userController from "./user.controller.js";
 
 const router= Router();
 
-router.post('/', userController.getResult )
+router.get('/', userController.getResult )
+
+router.patch('/role/:id', userController.updateUserRoleOrStatus )
 
 export const userRouter =router
