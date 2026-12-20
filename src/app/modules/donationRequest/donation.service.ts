@@ -11,7 +11,7 @@ const postDonationRequest= async(data:IDonation)=>{
 //get won created donation request
 const getRequestForUser=async(email: string)=>{
     const donationCollection= await getDonationCollection()
-    const query= {donorEmail: email}
+    const query= {requesterEmail: email}
     const result= await donationCollection.find(query).toArray()
     return result
 }

@@ -10,4 +10,5 @@ const getEnv = (key: string): string => {
 export const env = {
   PORT: Number(process.env.PORT ?? 5000),
   DATABASE_URL: process.env.MONGODB_URI as string,
+  STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY as string
 };
