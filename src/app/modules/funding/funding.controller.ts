@@ -87,7 +87,14 @@ const getFundingData = async (req: Request, res: Response)=>{
     res.send(result)
 }
 
+//get total funding amount
+const getTotalFunding = async (req: Request, res: Response)=>{
+    const result = await fundingService.totalFund()
+    res.send(result)
+}
+
 export default {
   createFunding,
-  getFundingData
+  getFundingData,
+  getTotalFunding
 };

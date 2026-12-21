@@ -15,4 +15,13 @@ const updateUserRoleOrStatus= async(req :Request,res:Response)=>{
     res.send(data)
 }
 
-export default {getResult, updateUserRoleOrStatus}
+//get donor count
+const getDonorCount= async(req :Request,res:Response)=>{
+
+    const data = await userService.countDonor()
+    res.send(data)
+
+}
+
+
+export default {getResult, updateUserRoleOrStatus,getDonorCount}

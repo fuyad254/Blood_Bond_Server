@@ -34,4 +34,23 @@ const totalAmount = await fundingCollection.aggregate(pipeline).toArray();
     return {data, totalAmount}
 }
 
-export default {postFunding, getFunding}
+//get total funding amount
+const totalFund = async () => {
+    const fundingCollection = await getFundingCollection();
+
+    const result = await fundingCollection.aggregate([
+        {
+            $group: {
+                _id: null,
+                totalAmount: {
+                    $sum: { $toDouble: "$amount" }
+                }
+            }
+        }
+    ]).toArray();
+
+    const totalFunding= result[0]?.totalAmount || 0
+    return {totalFunding};
+};
+
+export default {postFunding, getFunding,totalFund}

@@ -21,4 +21,14 @@ const updateUser= async(id:string, query : IuserUpdate | IUserStatus)=>{
     const result= await userCollection.updateOne(filter, update)
     return result
 }
-export default {userData, updateUser}
+
+//get donor count
+const countDonor= async()=>{
+    const userCollection= await getUserCollection()
+    const query= {role:"donor"}
+    const result= await userCollection.countDocuments(query)
+    return {count: result}
+}
+
+
+export default {userData, updateUser,countDonor}

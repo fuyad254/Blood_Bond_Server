@@ -16,6 +16,28 @@ const getRequestForUser=async(email: string)=>{
     return result
 }
 
+//get won created donation request recent
+const getRequestForUserRecent=async(email: string)=>{
+    const donationCollection= await getDonationCollection()
+    const query= {requesterEmail: email}
+    const result= await donationCollection.find(query).sort({createdAt:-1}).limit(3).toArray()
+    return result
+}
+
+//get all donation from recest 3 data
+const getRecentDonationRequest=async()=>{
+    const donationCollection= await getDonationCollection()
+    const result= await donationCollection.find().sort({createdAt:-1}).limit(3).toArray()
+    return result
+}
+
+//get total donation count
+const getDonationTotalCount=async()=>{
+    const donationCollection= await getDonationCollection()
+    const result= await donationCollection.countDocuments()
+    return {count: result}
+}
+
 //get all created donation request
 const getAllRequest=async()=>{
     const donationCollection= await getDonationCollection()
@@ -58,4 +80,4 @@ const deleteDonationRequestData= async(id:string)=>{
     return result
 }
 
-export default {postDonationRequest, getRequestForUser, updateDonationStatusData, updateDonationRequestData, deleteDonationRequestData, getAllRequest,getPendingRequest}
+export default {postDonationRequest, getRequestForUser, updateDonationStatusData, updateDonationRequestData, deleteDonationRequestData, getAllRequest,getPendingRequest,getRequestForUserRecent,getRecentDonationRequest,getDonationTotalCount}

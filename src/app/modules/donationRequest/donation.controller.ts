@@ -21,7 +21,7 @@ const getAllCreatedRequest= async(req:Request, res:Response)=>{
     res.send(result);
 }
 
-//get all donation request
+//get pending donation request
 const getPendingCreatedRequest= async(req:Request, res:Response)=>{
     const result= await donationService.getPendingRequest()
     res.send(result);
@@ -50,4 +50,23 @@ const deleteDonationResuest = async (req:Request, res:Response)=>{
     res.send(result)
 }
 
-export default {createDonationRequest, getUserCreatedRequest, updateDonationStatus, editDonationRequest, deleteDonationResuest,getAllCreatedRequest,getPendingCreatedRequest}
+//get donation recent  3 data for donor
+const getUserCreatedRequestRecent= async(req:Request, res:Response)=>{
+    const {id}= req.params as { id: string };
+    const result= await donationService.getRequestForUserRecent(id)
+    res.send(result);
+}
+
+//get all donation from recest 3 data
+const getDonationRequestRecent= async(req:Request, res:Response)=>{
+    const result= await donationService.getRecentDonationRequest()
+    res.send(result);
+}
+
+//get donation count
+const getDonationRequestCount= async(req:Request, res:Response)=>{
+    const result= await donationService.getDonationTotalCount()
+    res.send(result);
+}
+
+export default {createDonationRequest, getUserCreatedRequest, updateDonationStatus, editDonationRequest, deleteDonationResuest,getAllCreatedRequest,getPendingCreatedRequest,getUserCreatedRequestRecent,getDonationRequestRecent,getDonationRequestCount}

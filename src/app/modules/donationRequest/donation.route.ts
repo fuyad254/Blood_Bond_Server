@@ -18,6 +18,13 @@ router.patch('/update/status/:id', donationController.updateDonationStatus)
 router.patch('/update/:id', donationController.editDonationRequest)
 //delete a donation request
 router.delete('/delete/:id', donationController.deleteDonationResuest)
+//get donation recent  3 data for donor
+router.get('/user/recent/:id', donationController.getUserCreatedRequestRecent)
+//get all donation from recest 3 data
+router.get('/recent', donationController.getDonationRequestRecent)
+//get total donation count
+router.get('/count', donationController.getDonationRequestCount)
+
 
 
 
