@@ -25,6 +25,12 @@ export interface IDonation {
   updatedAt: Date | string;
 }
 
+export interface IQuery {
+    bloodGroup?: string;
+    recipientDistrict?: string;
+    recipientUpazila?: string;
+}
+
 export const getDonationCollection= async()=>{
     const db= await connetDB()
 

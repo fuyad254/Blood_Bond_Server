@@ -1,5 +1,7 @@
 import { Request, Response } from "express";
 import donationService from "./donation.service.js";
+import { IQuery } from "./donation.model.js";
+import { Filter } from "mongodb";
 
 //create a donotion request
 const createDonationRequest= async(req:Request, res:Response)=>{
@@ -21,11 +23,27 @@ const getAllCreatedRequest= async(req:Request, res:Response)=>{
     res.send(result);
 }
 
+
 //get pending donation request
 const getPendingCreatedRequest= async(req:Request, res:Response)=>{
-    const result= await donationService.getPendingRequest()
+       const query: Filter<IQuery> = { status: "pending"};
+
+    if (req.query.bloodGroup) {
+        query.bloodGroup = req.query.bloodGroup as string;
+    }
+
+    if (req.query.district) {
+        query.recipientDistrict = req.query.district as string;
+    }
+
+    if (req.query.upazila) {
+        query.recipientUpazila = req.query.upazila as string;
+    }
+
+    const result = await donationService.getPendingRequest(query);
+
     res.send(result);
-}
+};
 
 //update a donation status
 const updateDonationStatus= async(req:Request, res:Response)=>{

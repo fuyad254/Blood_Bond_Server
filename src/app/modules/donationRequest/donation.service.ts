@@ -1,5 +1,5 @@
-import { ObjectId } from "mongodb";
-import { getDonationCollection, IDonation, IDonationStatus } from "./donation.model.js";
+import { Filter, ObjectId } from "mongodb";
+import { getDonationCollection, IDonation, IDonationStatus, IQuery } from "./donation.model.js";
 
 //create a donotion request
 const postDonationRequest= async(data:IDonation)=>{
@@ -46,9 +46,12 @@ const getAllRequest=async()=>{
 }
 
 //get pending created donation request
-const getPendingRequest=async()=>{
+const getPendingRequest=async(query:Filter<IQuery>)=>{
+    
+    // console.log(query.bloodGroup);
     const donationCollection= await getDonationCollection()
-    const query= {status: "pending"}
+    // const query= {status: "pending"}
+    // console.log("hi");
     const result= await donationCollection.find(query).toArray()
     return result
 }
