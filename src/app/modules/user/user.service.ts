@@ -1,10 +1,27 @@
 import { ObjectId } from "mongodb";
 import { getUserCollection, IUser } from "./user.model.js";
 
-const userData= async()=>{
+//get all user data
+const userData= async(page: number, limit: number)=>{
     const userCollection= await getUserCollection()
-    const result= await userCollection.find().toArray()
-    return result
+    const skip = (page - 1) * limit; // offset for the requested page
+
+    const [data, total] = await Promise.all([
+        userCollection.find().skip(skip).limit(limit).toArray(),
+        userCollection.countDocuments(),
+    ]);
+
+    const totalPages = Math.ceil(total / limit); // total pages needed to show all data
+
+    return {
+        data,
+        meta: {
+            total,
+            page,
+            limit,
+            totalPages,
+        },
+    };
 }
 
 interface  IuserUpdate{

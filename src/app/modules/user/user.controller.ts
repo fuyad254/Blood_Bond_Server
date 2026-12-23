@@ -1,9 +1,13 @@
 import { Request, Response } from "express";
 import userService from "./user.service.js";
 
-const getResult= async(req :Request,res:Response)=>{
 
-    const data = await userService.userData()
+//get all user data
+const getResult= async(req :Request,res:Response)=>{
+    const page = Math.max(1, parseInt(req.query.page as string, 10) || 1);
+    const limit = Math.max(1, parseInt(req.query.limit as string, 15) || 15);
+    console.log(page);
+    const data = await userService.userData(page,limit)
     res.send(data)
 
 }

@@ -12,14 +12,19 @@ const createDonationRequest= async(req:Request, res:Response)=>{
 
 //get won created donation request
 const getUserCreatedRequest= async(req:Request, res:Response)=>{
+    const page = Math.max(1, parseInt(req.query.page as string, 10) || 1);
+    const limit = Math.max(1, parseInt(req.query.limit as string, 15) || 15);
     const {id}= req.params as { id: string };
-    const result= await donationService.getRequestForUser(id)
+    const result= await donationService.getRequestForUser(id, page, limit)
     res.send(result);
 }
 
 //get all donation request
 const getAllCreatedRequest= async(req:Request, res:Response)=>{
-    const result= await donationService.getAllRequest()
+    // Read pagination inputs from query params; default to page 1, 10 items per page.
+    const page = Math.max(1, parseInt(req.query.page as string, 10) || 1);
+    const limit = Math.max(1, parseInt(req.query.limit as string, 15) || 15);
+    const result= await donationService.getAllRequest(page, limit)
     res.send(result);
 }
 

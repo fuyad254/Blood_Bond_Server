@@ -9,11 +9,27 @@ const postDonationRequest= async(data:IDonation)=>{
 }
 
 //get won created donation request
-const getRequestForUser=async(email: string)=>{
+const getRequestForUser=async(email: string, page: number, limit: number)=>{
     const donationCollection= await getDonationCollection()
+    const skip = (page - 1) * limit; // offset for the requested page
+
     const query= {requesterEmail: email}
-    const result= await donationCollection.find(query).toArray()
-    return result
+    const [data, total] = await Promise.all([
+        donationCollection.find(query).skip(skip).limit(limit).toArray(),
+        donationCollection.countDocuments(query),
+    ]);
+
+    const totalPages = Math.ceil(total / limit); // total pages needed to show all data
+
+    return {
+        data,
+        meta: {
+            total,
+            page,
+            limit,
+            totalPages,
+        },
+    };
 }
 
 //get won created donation request recent
@@ -39,10 +55,28 @@ const getDonationTotalCount=async()=>{
 }
 
 //get all created donation request
-const getAllRequest=async()=>{
+const getAllRequest=async(page: number, limit: number)=>{
     const donationCollection= await getDonationCollection()
-    const result= await donationCollection.find().toArray()
-    return result
+    const skip = (page - 1) * limit; // offset for the requested page
+    const query = {};
+
+    // Fetch page data and total count in parallel (same query keeps pagination math correct).
+    const [data, total] = await Promise.all([
+        donationCollection.find(query).skip(skip).limit(limit).toArray(),
+        donationCollection.countDocuments(query),
+    ]);
+
+    const totalPages = Math.ceil(total / limit); // total pages needed to show all data
+
+    return {
+        data,
+        meta: {
+            total,
+            page,
+            limit,
+            totalPages,
+        },
+    };
 }
 
 //get pending created donation request
