@@ -53,4 +53,24 @@ const totalFund = async () => {
     return {totalFunding};
 };
 
-export default {postFunding, getFunding,totalFund}
+//get total funding amount and number of contributions (no personal data)
+const getFundingSummary = async () => {
+    const fundingCollection = await getFundingCollection();
+
+    const result = await fundingCollection.aggregate([
+        {
+            $group: {
+                _id: null,
+                totalAmount: { $sum: { $toDouble: "$amount" } },
+                contributions: { $sum: 1 }
+            }
+        }
+    ]).toArray();
+
+    return {
+        totalFunding: result[0]?.totalAmount || 0,
+        contributions: result[0]?.contributions || 0,
+    };
+};
+
+export default {postFunding, getFunding,totalFund, getFundingSummary}

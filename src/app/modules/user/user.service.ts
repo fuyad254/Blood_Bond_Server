@@ -47,5 +47,21 @@ const countDonor= async()=>{
     return {count: result}
 }
 
+interface IDonorFilter {
+    bloodGroup?: string;
+    district?: string;
+    upazila?: string;
+}
 
-export default {userData, updateUser,countDonor}
+//find active donors by public filters, without personal data
+const findMatchingDonors= async(query: IDonorFilter, limit: number)=>{
+    const userCollection= await getUserCollection()
+    const filter= {role: "donor", status: "active", ...query}
+    const donors= await userCollection.find(filter, {
+        projection: {_id: 0, bloodGroup: 1, district: 1, upazila: 1, role: 1}
+    }).limit(limit).toArray()
+    return {count: await userCollection.countDocuments(filter), donors}
+}
+
+
+export default {userData, updateUser,countDonor, findMatchingDonors}
