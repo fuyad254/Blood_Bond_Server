@@ -3,6 +3,9 @@ import { NextFunction, Request, Response } from "express";
 import { ObjectId } from "mongodb";
 import connetDB from "../config/db.js";
 import { getUserCollection } from "../modules/user/user.model.js";
+import type { IUser } from "../modules/user/user.model.js";
+
+type AuthRequest = Request & { user?: IUser };
 
 const getsessionCollection= async()=>{
     const db= await connetDB()
@@ -12,7 +15,7 @@ const getsessionCollection= async()=>{
 }
 
 //check token
-export const verifyToken= async(req:Request, res:Response, next:NextFunction)=>{
+export const verifyToken= async(req:AuthRequest, res:Response, next:NextFunction)=>{
     const sessionCollection= await getsessionCollection()
     const userCollection= await getUserCollection()
 
@@ -46,14 +49,14 @@ export const verifyToken= async(req:Request, res:Response, next:NextFunction)=>{
     res.status(401).send({massage: 'Unauthorized'})
     return
   }
-  req.user = user as unknown as typeof req.user
+  req.user = user as unknown as IUser
   next()
 
  }
 
 
  //donor role check
-  export const verifyDonor= async(req:Request, res:Response, next:NextFunction)=>{
+  export const verifyDonor= async(req:AuthRequest, res:Response, next:NextFunction)=>{
   const userRole= req.user?.role
   if(userRole!=="donor"){
     res.status(403).send({massage: 'Forbiden'})
@@ -64,7 +67,7 @@ export const verifyToken= async(req:Request, res:Response, next:NextFunction)=>{
 
 
  //volunteer role check
-  export const verifyVolunteer= async(req:Request, res:Response, next:NextFunction)=>{
+  export const verifyVolunteer= async(req:AuthRequest, res:Response, next:NextFunction)=>{
   const userRole= req.user?.role
   if(userRole!=="volunteer"){
     res.status(403).send({massage: 'Forbiden'})
@@ -74,7 +77,7 @@ export const verifyToken= async(req:Request, res:Response, next:NextFunction)=>{
  }
 
  //admin role check
-  export const verifyAdmin= async(req:Request, res:Response, next:NextFunction)=>{
+  export const verifyAdmin= async(req:AuthRequest, res:Response, next:NextFunction)=>{
   const userRole= req.user?.role
   if(userRole!=="admin"){
     res.status(403).send({massage: 'Forbiden'})
@@ -84,7 +87,7 @@ export const verifyToken= async(req:Request, res:Response, next:NextFunction)=>{
  }
 
  //admin or volunteer role check
-  export const verifyAdminOrVolunteer= async(req:Request, res:Response, next:NextFunction)=>{
+  export const verifyAdminOrVolunteer= async(req:AuthRequest, res:Response, next:NextFunction)=>{
   const userRole= req.user?.role
   if(userRole==="donor" ){
     res.status(403).send({massage: 'Forbiden'})
